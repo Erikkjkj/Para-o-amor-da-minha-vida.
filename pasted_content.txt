@@ -1,0 +1,87 @@
+Crie um site completo em HTML, CSS e JavaScript que funcione como um livro interativo digital de Dia dos Namorados para minha namorada.
+O tema visual deve ser totalmente inspirado no "Livro de Aventuras" do filme UP: Altas Aventuras. 
+OBJETIVO
+O site deve transmitir a sensação de estar folheando um verdadeiro álbum de memórias e aventuras, como se fosse um livro físico antigo e artesanal.
+ESTILO VISUAL
+    • Design inspirado no Livro de Aventuras do filme UP.
+    • Aparência vintage, romântica e acolhedora.
+    • Texturas de papel envelhecido.
+    • Animações suaves de virada de página.
+    • Sombras e profundidade para criar sensação de livro físico.
+    • Interface elegante e responsiva para computadores e celulares.
+    • Transições fluidas entre páginas.
+    • Efeitos visuais delicados que transmitam nostalgia e carinho.
+    • Código moderno e otimizado.
+ESTRUTURA DE ARQUIVOS (OBRIGATÓRIA)
+Utilize exatamente esta estrutura de arquivos:
+EMANUELLY/
+├── Meu amorzinho/ (fotos das lembranças)
+├── Presentes/ (fotos dos presentes)
+├── Capa.png
+├── IVY.mp3
+├── Married Life.mp3
+├── index.html
+├── style.css
+└── script.js
+Não crie novas pastas.
+Não altere os caminhos dos arquivos.
+A capa deve ser carregada diretamente de:
+Capa.png
+As fotos das lembranças devem ser carregadas da pasta:
+Meu amorzinho/
+As fotos dos presentes devem ser carregadas da pasta:
+Presentes/
+MÚSICAS
+Música 1: IVY.mp3
+    • Iniciar automaticamente quando o livro for aberto.
+    • Permanecer tocando em loop durante:
+        ◦ Capa
+        ◦ Memórias
+        ◦ Presentes
+Música 2: Married Life.mp3
+    • Iniciar automaticamente ao entrar na seção "Nosso Futuro".
+    • Trocar suavemente a partir da primeira música.
+    • Permanecer tocando em loop até o encerramento do livro.
+ESTRUTURA DO LIVRO
+    1. CAPA
+    • Utilizar Capa.png como capa principal.
+    • Exibir o livro fechado.
+    • Botão elegante "Abrir Livro".
+    • Ao clicar, iniciar a animação de abertura e a música IVY.mp3.
+    2. CAPÍTULO: NOSSAS MEMÓRIAS
+    • Total de 11 páginas.
+    • Cada página deve conter:
+        ◦ 2 fotos.
+        ◦ 1 texto curto relacionado à lembrança.
+    • Layout semelhante a um scrapbook.
+    • Fotos levemente inclinadas como fotografias coladas à mão.
+    • Espaço para legenda abaixo das imagens.
+    3. CAPÍTULO: PRESENTES
+    • Total de 6 páginas.
+    • Cada página deve apresentar:
+        ◦ Foto do presente.
+        ◦ Nome do presente.
+        ◦ Pequena descrição ou dedicatória.
+    4. CAPÍTULO: NOSSO FUTURO
+    • Total de 3 páginas.
+    • Visual mais sonhador e inspirador.
+    • Nesta seção deve ocorrer a troca automática da música IVY.mp3 para Married Life.mp3.
+    • Espaço para fotos, ilustrações ou textos sobre planos futuros.
+    5. PÁGINA FINAL
+    • Página especial de encerramento.
+    • Exibir uma mensagem romântica emocionante sobre amor, parceria, cumplicidade e futuro juntos.
+    • Criar um clima de encerramento digno de uma história de aventuras vivida a dois.
+    • Adicionar uma animação suave de fechamento do livro ou de conclusão da jornada.
+FUNCIONALIDADES
+    • Sistema realista de virada de páginas.
+    • Botão "Próxima Página".
+    • Botão "Página Anterior".
+    • Indicador de progresso do livro.
+    • Animações suaves.
+    • Compatibilidade com desktop e celular.
+    • Código organizado e comentado.
+    • Fácil substituição futura de imagens e textos.
+IMPORTANTE
+Quero que o site pareça um verdadeiro Livro de Aventuras interativo do filme UP.
+O resultado deve emocionar quem estiver vendo, transmitindo a sensação de revisitar memórias especiais, celebrar o presente e sonhar com o futuro juntos.
+Forneça todo o código HTML, CSS e JavaScript completo, pronto para execução local, utilizando a estrutura de arquivos informada acima.

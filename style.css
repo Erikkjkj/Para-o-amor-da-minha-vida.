@@ -1,0 +1,1054 @@
+/* ========================================
+   NOSSO LIVRO DE AVENTURAS - EMANUELLY
+   Tema: Livro de Aventuras do filme UP
+   Estilo: Vintage, Romântico, Acolhedor
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   VARIÁVEIS DE COR E TIPOGRAFIA
+   ======================================== */
+
+:root {
+    /* Cores Vintage */
+    --color-cream: #f5f1e8;
+    --color-paper: #e8dcc8;
+    --color-brown: #8b6f47;
+    --color-dark-brown: #5a4a3a;
+    --color-gold: #d4a574;
+    --color-accent: #c85a54;
+    --color-soft-red: #e8a8a0;
+    --color-text: #3d3d3d;
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    
+    /* Tipografia */
+    --font-serif: 'Georgia', 'Garamond', serif;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Lora', serif;
+    
+    /* Animações */
+    --transition-smooth: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-fast: all 0.3s ease-out;
+}
+
+/* ========================================
+   ESTILOS GLOBAIS
+   ======================================== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* ========================================
+   CONTAINER PRINCIPAL DO LIVRO
+   ======================================== */
+
+.book-container {
+    width: 100%;
+    height: 100%;
+    max-width: 1000px;
+    max-height: 700px;
+    position: relative;
+    background: var(--color-cream);
+    border-radius: 8px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+}
+
+/* ========================================
+   PÁGINAS DO LIVRO - CORREÇÃO DE SOBREPOSIÇÃO
+   ======================================== */
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%) rotateY(45deg);
+    transition: var(--transition-smooth);
+    pointer-events: none;
+    background: var(--color-cream);
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.02) 2px,
+            rgba(0, 0, 0, 0.02) 4px
+        );
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 25px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) rotateY(0deg);
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.page.prev {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-100%) rotateY(-45deg);
+    z-index: 0;
+}
+
+/* ========================================
+   CAPA DO LIVRO
+   ======================================== */
+
+.cover-page {
+    background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+}
+
+.cover-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    animation: coverFadeIn 1s ease-out;
+    max-width: 100%;
+}
+
+@keyframes coverFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cover-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    object-fit: cover;
+}
+
+.open-book-btn {
+    padding: 12px 35px;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-cream);
+    background: var(--color-accent);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.open-book-btn:hover {
+    background: var(--color-dark-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.open-book-btn:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   PÁGINAS DE MEMÓRIAS
+   ======================================== */
+
+.memory-page {
+    background: 
+        linear-gradient(to bottom, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+        var(--color-cream);
+}
+
+.page-content {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chapter-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--color-brown);
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.memory-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: memoryItemFade 0.8s ease-out;
+}
+
+@keyframes memoryItemFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.memory-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        0 0 0 6px var(--color-cream),
+        0 0 0 8px var(--color-paper);
+    transform: rotate(-2deg);
+    transition: var(--transition-fast);
+    border: 2px solid var(--color-gold);
+}
+
+.memory-item:nth-child(even) .memory-photo {
+    transform: rotate(2deg);
+}
+
+.memory-photo:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        0 0 0 6px var(--color-cream),
+        0 0 0 8px var(--color-paper);
+}
+
+.memory-caption {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--color-brown);
+    text-align: center;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.page-text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text);
+    text-align: justify;
+    padding: 12px;
+    background: rgba(212, 165, 116, 0.08);
+    border-left: 4px solid var(--color-gold);
+    border-radius: 4px;
+    font-style: italic;
+}
+
+/* ========================================
+   PÁGINAS DE PRESENTES
+   ======================================== */
+
+.present-page {
+    background: 
+        linear-gradient(to bottom, rgba(200, 90, 84, 0.05) 0%, transparent 50%),
+        var(--color-cream);
+}
+
+.present-single-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: presentItemFade 0.8s ease-out;
+    width: 100%;
+}
+
+@keyframes presentItemFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.present-image {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 3px solid var(--color-gold);
+    transition: var(--transition-fast);
+}
+
+.present-image:hover {
+    transform: scale(1.03);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.present-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-accent);
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.present-description {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text);
+    text-align: center;
+    padding: 12px 15px;
+    background: rgba(200, 90, 84, 0.08);
+    border-radius: 8px;
+    border: 1px solid var(--color-soft-red);
+    font-style: italic;
+}
+
+/* ========================================
+   PÁGINAS DE FUTURO - LAYOUT INTELIGENTE
+   ======================================== */
+
+.future-page {
+    background: 
+        linear-gradient(135deg, rgba(232, 168, 160, 0.1) 0%, rgba(212, 165, 116, 0.1) 100%),
+        var(--color-cream);
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.future-page::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(232, 168, 160, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    animation: futureGlow 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes futureGlow {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(20px, -20px);
+    }
+}
+
+.future-title {
+    font-size: 28px;
+    color: var(--color-accent);
+    text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.6);
+}
+
+/* LAYOUT PARA UMA FOTO */
+.future-content-single {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    align-items: center;
+}
+
+.future-image-single {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--color-gold);
+    transition: var(--transition-fast);
+}
+
+.future-image-single:hover {
+    transform: scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* LAYOUT PARA DUAS FOTOS */
+.future-content-double {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.future-item-double {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: futureItemFade 0.8s ease-out;
+}
+
+@keyframes futureItemFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.future-image-double {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--color-gold);
+    transition: var(--transition-fast);
+}
+
+.future-image-double:hover {
+    transform: scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.future-text {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text);
+    text-align: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    border-left: 4px solid var(--color-accent);
+    font-style: italic;
+    animation: futureTextFade 1s ease-out;
+}
+
+@keyframes futureTextFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   PÁGINA FINAL
+   ======================================== */
+
+.final-page {
+    background: 
+        linear-gradient(135deg, #d4a574 0%, #c85a54 50%, #8b6f47 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.final-content {
+    text-align: center;
+    max-width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.final-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--color-cream);
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+    letter-spacing: 2px;
+    animation: finalTitleFade 1s ease-out;
+}
+
+@keyframes finalTitleFade {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.final-message {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.final-message p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-cream);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    animation: finalMessageFade 1s ease-out;
+    animation-fill-mode: both;
+}
+
+.final-message p:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.final-message p:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.final-message p:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.final-message p:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.final-signature {
+    font-family: var(--font-display);
+    font-size: 16px;
+    margin-top: 15px;
+    animation-delay: 1s !important;
+}
+
+@keyframes finalMessageFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-closing-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+    animation: bookClose 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes bookClose {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ========================================
+   CONTROLES DE NAVEGAÇÃO
+   ======================================== */
+
+.navigation-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 25px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90%;
+}
+
+.nav-btn {
+    padding: 8px 16px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-brown);
+    background: var(--color-gold);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--color-cream);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 90, 84, 0.3);
+}
+
+.nav-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--color-brown);
+    font-weight: 600;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLET (768px)
+   ======================================== */
+
+@media (max-width: 768px) {
+    .book-container {
+        max-height: 600px;
+    }
+
+    .page {
+        padding: 20px 15px;
+    }
+
+    .chapter-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .memory-grid {
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .memory-photo {
+        aspect-ratio: 3/4;
+    }
+
+    .page-text {
+        font-size: 13px;
+        padding: 10px;
+        line-height: 1.5;
+    }
+
+    .present-image {
+        max-width: 300px;
+        aspect-ratio: 3/4;
+    }
+
+    .present-name {
+        font-size: 18px;
+    }
+
+    .present-description {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .future-image-single {
+        max-width: 350px;
+        aspect-ratio: 3/4;
+    }
+
+    .future-image-double {
+        aspect-ratio: 3/4;
+    }
+
+    .future-text {
+        font-size: 12px;
+        line-height: 1.4;
+        padding: 10px;
+    }
+
+    .final-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .final-message p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .navigation-controls {
+        bottom: 12px;
+        gap: 12px;
+        padding: 10px 15px;
+    }
+
+    .nav-btn {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .page-indicator {
+        font-size: 11px;
+        min-width: 45px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - MOBILE (480px)
+   ======================================== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+
+    .book-container {
+        max-height: 100%;
+        border-radius: 4px;
+    }
+
+    .page {
+        padding: 15px 12px;
+        padding-bottom: 90px;
+    }
+
+    .chapter-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .memory-photo {
+        aspect-ratio: 3/4;
+    }
+
+    .memory-caption {
+        font-size: 11px;
+    }
+
+    .page-text {
+        font-size: 12px;
+        padding: 8px;
+        line-height: 1.4;
+    }
+
+    .present-image {
+        max-width: 100%;
+        aspect-ratio: 3/4;
+    }
+
+    .present-name {
+        font-size: 16px;
+    }
+
+    .present-description {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .future-content-double {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .future-image-single {
+        max-width: 100%;
+        aspect-ratio: 3/4;
+    }
+
+    .future-image-double {
+        aspect-ratio: 3/4;
+    }
+
+    .future-text {
+        font-size: 11px;
+        line-height: 1.3;
+        padding: 8px;
+    }
+
+    .final-page {
+        padding: 20px 12px;
+    }
+
+    .final-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .final-message p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .navigation-controls {
+        bottom: 8px;
+        gap: 6px;
+        padding: 8px 10px;
+        width: calc(100% - 10px);
+    }
+
+    .nav-btn {
+        padding: 6px 10px;
+        font-size: 10px;
+        flex: 0 1 auto;
+    }
+
+    .page-indicator {
+        font-size: 10px;
+        min-width: 40px;
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - IPHONE 15 (390px)
+   ======================================== */
+
+@media (max-width: 390px) {
+    body {
+        padding: 4px;
+    }
+
+    .book-container {
+        max-height: 100%;
+        border-radius: 3px;
+    }
+
+    .page {
+        padding: 12px 10px;
+        padding-bottom: 95px;
+    }
+
+    .chapter-title {
+        font-size: 18px;
+        margin-bottom: 9px;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-bottom: 9px;
+    }
+
+    .memory-photo {
+        aspect-ratio: 3/4;
+    }
+
+    .memory-caption {
+        font-size: 10px;
+    }
+
+    .page-text {
+        font-size: 11px;
+        padding: 7px;
+        line-height: 1.3;
+    }
+
+    .present-image {
+        max-width: 100%;
+        aspect-ratio: 3/4;
+    }
+
+    .present-name {
+        font-size: 15px;
+    }
+
+    .present-description {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .future-content-double {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .future-image-single {
+        max-width: 100%;
+        aspect-ratio: 3/4;
+    }
+
+    .future-image-double {
+        aspect-ratio: 3/4;
+    }
+
+    .future-text {
+        font-size: 10px;
+        line-height: 1.2;
+        padding: 7px;
+    }
+
+    .final-page {
+        padding: 18px 10px;
+    }
+
+    .final-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+        letter-spacing: 0px;
+    }
+
+    .final-message p {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .navigation-controls {
+        bottom: 6px;
+        gap: 5px;
+        padding: 7px 8px;
+        width: calc(100% - 8px);
+    }
+
+    .nav-btn {
+        padding: 5px 9px;
+        font-size: 9px;
+        flex: 0 1 auto;
+    }
+
+    .page-indicator {
+        font-size: 9px;
+        min-width: 35px;
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+
+/* ========================================
+   SCROLL CUSTOMIZADO
+   ======================================== */
+
+.page::-webkit-scrollbar {
+    width: 4px;
+}
+
+.page::-webkit-scrollbar-track {
+    background: var(--color-paper);
+    border-radius: 10px;
+}
+
+.page::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 10px;
+}
+
+.page::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brown);
+}
+
+/* ========================================
+   IMPRESSÃO (Print Styles)
+   ======================================== */
+
+@media print {
+    .navigation-controls {
+        display: none;
+    }
+
+    .book-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .page {
+        page-break-after: always;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        position: static;
+    }
+}
